@@ -11,18 +11,16 @@ Create an API token in Speedtest Tracker that may only read results.
 
 ## Run
 
-Create a pairing code with `patrolon-core pair --agent`, put the token in a file
-that user 64750 can read, then:
+Create a pairing code with `patrolon-core pair --agent`, then:
 
 ```sh
 docker run -d --name patrolon-agent-speedtest --restart unless-stopped \
   --read-only --cap-drop ALL --security-opt no-new-privileges \
   -v patrolon-speedtest-data:/var/lib/patrolon \
-  -v /srv/patrolon/speedtest-token:/run/secrets/speedtest-token:ro \
   -e PATROLON_CORE_URL=https://patrolon.example.com \
   -e PATROLON_PAIRING_CODE=XXXXXXXX \
   -e SPEEDTEST_URL=https://speedtest.example.com \
-  -e SPEEDTEST_TOKEN_FILE=/run/secrets/speedtest-token \
+  -e SPEEDTEST_TOKEN=XXXXXXXX \
   ghcr.io/patrolon/patrolon-agent-speedtest:0.0.1
 ```
 
@@ -31,7 +29,8 @@ docker run -d --name patrolon-agent-speedtest --restart unless-stopped \
 | Variable | Default | Meaning |
 |---|---|---|
 | `SPEEDTEST_URL` | required | `http(s)://host[:port][/path]`, the part before `/api` |
-| `SPEEDTEST_TOKEN_FILE`, `SPEEDTEST_TOKEN` | required | API token; the file wins |
+| `SPEEDTEST_TOKEN` | required | API token |
+| `SPEEDTEST_TOKEN_FILE` | none | File holding the token, instead of the variable; wins when both are set |
 | `SPEEDTEST_POLL_INTERVAL` | `15m` | 1m to 24h |
 | `SPEEDTEST_MIN_DOWNLOAD_MBPS` | none | Slower than this is degraded |
 | `SPEEDTEST_MIN_UPLOAD_MBPS` | none | Slower than this is degraded |
